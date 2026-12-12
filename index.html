@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="paper" data-radius="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Умный список задач</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Шапка -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">Планировщик дня</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+
+        <button type="button" class="btn btn-secondary" id="toggleThemePanelBtn" aria-expanded="false" aria-controls="themePanel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Оформление</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Выдвижная панель кастомизации -->
+    <section class="theme-panel" id="themePanel" hidden>
+      <div class="theme-panel-absolute">
+        <div class="theme-panel-grid">
+          <div class="theme-group">
+            <label class="theme-label">Тема интерфейса</label>
+            <div class="segmented-control" role="group" aria-label="Выбор темы">
+              <button type="button" class="seg-btn active" data-theme-value="paper">Clean Paper</button>
+              <button type="button" class="seg-btn" data-theme-value="obsidian">Obsidian</button>
+              <button type="button" class="seg-btn" data-theme-value="sand">Warm Sand</button>
+              <button type="button" class="seg-btn" data-theme-value="contrast">Контраст</button>
+            </div>
+          </div>
+
+          <div class="theme-group">
+            <label class="theme-label">Акцентный цвет</label>
+            <div class="swatch-row">
+              <button type="button" class="swatch active" data-accent="#2563eb" style="--swatch:#2563eb" aria-label="Синий"></button>
+              <button type="button" class="swatch" data-accent="#0d9488" style="--swatch:#0d9488" aria-label="Бирюзовый"></button>
+              <button type="button" class="swatch" data-accent="#ea580c" style="--swatch:#ea580c" aria-label="Терракотовый"></button>
+              <button type="button" class="swatch" data-accent="#7c3aed" style="--swatch:#7c3aed" aria-label="Фиолетовый"></button>
+              <button type="button" class="swatch" data-accent="#16a34a" style="--swatch:#16a34a" aria-label="Изумрудный"></button>
+              <label class="color-picker-wrap" title="Свой цвет">
+                <input type="color" id="customAccentInput" value="#2563eb" />
+                <span>Свой</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="theme-group">
+            <label class="theme-label">Скругление блоков</label>
+            <div class="segmented-control" role="group" aria-label="Скругление">
+              <button type="button" class="seg-btn" data-radius-value="none">0px</button>
+              <button type="button" class="seg-btn" data-radius-value="sm">6px</button>
+              <button type="button" class="seg-btn active" data-radius-value="md">12px</button>
+              <button type="button" class="seg-btn" data-radius-value="lg">20px</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Навигатор по дням -->
+    <section class="day-bar" aria-label="Выбор дня">
+      <div class="day-nav-main">
+        <button type="button" class="icon-btn" id="prevDayBtn" aria-label="Предыдущий день" title="Предыдущий день">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <div class="current-day-display">
+          <div class="day-heading-row">
+            <h2 class="current-day-title" id="currentDateTitle">Загрузка даты...</h2>
+            <span class="day-badge" id="dayRelativeBadge">Сегодня</span>
+          </div>
+          <p class="current-day-sub" id="currentWeekdaySub">—</p>
+        </div>
+
+        <button type="button" class="icon-btn" id="nextDayBtn" aria-label="Следующий день" title="Следующий день">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="day-nav-controls">
+        <button type="button" class="btn btn-ghost btn-sm" id="todayBtn" hidden>Вернуться в сегодня</button>
+        <label class="date-jump-btn" title="Выбрать конкретную дату">
+          <span>Календарь</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <input type="date" id="datePickerInput" />
+        </label>
+      </div>
+
+      <!-- Лента быстрых дней недели -->
+      <div class="week-strip" id="weekStrip" role="tablist" aria-label="Дни недели"></div>
+    </section>
+
+    <!-- Прогресс дня -->
+    <section class="progress-card" id="progressSection">
+      <div class="progress-meta">
+        <span class="progress-label">Выполнение за выбранный день</span>
+        <span class="progress-stats" id="progressStats">0 из 0 (0%)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Форма добавления задачи -->
+    <form class="task-form" id="taskForm" autocomplete="off">
+      <div class="task-input-row">
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="Что нужно сделать в этот день? (Enter — добавить)"
+          maxlength="240"
+          required
+        />
+        <button type="submit" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>Добавить</span>
+        </button>
+      </div>
+
+      <div class="task-meta-row">
+        <div class="meta-selectors">
+          <select id="tagSelect" class="select-pill" aria-label="Категория">
+            <option value="Работа">Работа</option>
+            <option value="Личное">Личное</option>
+            <option value="Учеба">Учеба</option>
+            <option value="Срочно">Срочно</option>
+          </select>
+
+          <select id="prioritySelect" class="select-pill" aria-label="Приоритет">
+            <option value="normal">Обычный приоритет</option>
+            <option value="high">Высокий приоритет</option>
+            <option value="low">Низкий приоритет</option>
+          </select>
+        </div>
+
+        <span class="hint-text">Двойной клик по задаче — редактировать</span>
+      </div>
+    </form>
+
+    <!-- Панель фильтров и поиска -->
+    <div class="toolbar">
+      <div class="filter-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-filter="all">Все <span class="count-pill" id="countAll">0</span></button>
+        <button type="button" class="tab-btn" data-filter="active">Активные <span class="count-pill" id="countActive">0</span></button>
+        <button type="button" class="tab-btn" data-filter="completed">Готовые <span class="count-pill" id="countDone">0</span></button>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="search" id="searchInput" placeholder="Поиск по дню..." />
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearCompletedBtn" hidden>Очистить готовые</button>
+      </div>
+    </div>
+
+    <!-- Контейнер скелетов (показывается во время инициализации/загрузки) -->
+    <div class="skeleton-list" id="skeletonContainer" aria-busy="true" aria-label="Загрузка задач">
+      <div class="skeleton-card">
+        <div class="sk-circle skeleton-shimmer"></div>
+        <div class="sk-body">
+          <div class="sk-line sk-w-70 skeleton-shimmer"></div>
+          <div class="sk-line sk-w-35 skeleton-shimmer"></div>
+        </div>
+        <div class="sk-pill skeleton-shimmer"></div>
+      </div>
+      <div class="skeleton-card">
+        <div class="sk-circle skeleton-shimmer"></div>
+        <div class="sk-body">
+          <div class="sk-line sk-w-55 skeleton-shimmer"></div>
+          <div class="sk-line sk-w-25 skeleton-shimmer"></div>
+        </div>
+        <div class="sk-pill skeleton-shimmer"></div>
+      </div>
+      <div class="skeleton-card">
+        <div class="sk-circle skeleton-shimmer"></div>
+        <div class="sk-body">
+          <div class="sk-line sk-w-80 skeleton-shimmer"></div>
+          <div class="sk-line sk-w-40 skeleton-shimmer"></div>
+        </div>
+        <div class="sk-pill skeleton-shimmer"></div>
+      </div>
+    </div>
+
+    <!-- Список задач -->
+    <ul class="task-list" id="taskList" hidden></ul>
+
+    <!-- Пустое состояние -->
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg>
+      </div>
+      <h3 class="empty-title" id="emptyTitle">На этот день задач пока нет</h3>
+      <p class="empty-desc" id="emptyDesc">Добавьте первую задачу выше или переключитесь на другой день.</p>
+    </div>
+  </div>
+
+  <!-- Toast уведомление для отмены удаления -->
+  <div class="toast" id="undoToast" role="status" aria-live="polite" hidden>
+    <span id="toastMessage">Задача удалена</span>
+    <button type="button" class="toast-undo-btn" id="undoDeleteBtn">Отменить</button>
+  </div>
+</body>
+</html>
